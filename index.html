@@ -6,26 +6,28 @@
   <title>TC24 | قسم الفريمات (SP9)</title>
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Chart.js -->
+  <!-- Chart.js & DataLabels Plugin -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #fbf8f3 0%, #f0e6d6 100%);
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --card-border: rgba(160, 118, 84, 0.22);
-      --accent-gold: #7d5430;
-      --accent-gold-hover: #5d3e22;
-      --accent-green: #2563eb;
-      --accent-blue: #0284c7;
-      --accent-purple: #7c3aed;
-      --text-main: #2d1e18;
-      --text-sub: #6b4c3b;
-      --shadow-soft: 0 20px 40px rgba(70, 40, 20, 0.07);
+      --bg-gradient: linear-gradient(135deg, #f4f9fd 0%, #e1effa 100%);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --card-border: rgba(3, 105, 161, 0.2);
+      --accent-gold: #0369a1;
+      --accent-gold-hover: #075985;
+      --accent-green: #0284c7;
+      --accent-blue: #0ea5e9;
+      --accent-purple: #1d4ed8;
+      --text-main: #0f2942;
+      --text-sub: #3b6384;
+      --shadow-soft: 0 20px 40px rgba(3, 105, 161, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background: var(--bg-gradient); color: var(--text-main); padding: 24px; min-height: 100vh; line-height: 1.6; }
 
+    /* الغلاف العلوي دون مساس بصورته أو ألوانه الأصلية */
     .brown-banner {
       background:
         linear-gradient(135deg, rgba(61, 34, 14, 0.72) 0%, rgba(36, 19, 8, 0.78) 100%),
@@ -142,7 +144,7 @@
 
     .truck-logo-card {
       background: #ffffff;
-      border: 2px solid #7d5430;
+      border: 2px solid #0369a1;
       padding: 6px 12px;
       border-radius: 14px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
@@ -167,11 +169,11 @@
 
     .tech-white-badge {
       background: #ffffff;
-      border: 2px solid #7d5430;
+      border: 2px solid #0369a1;
       padding: 8px 18px;
       border-radius: 14px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-      color: #5d3e22;
+      color: #075985;
       font-size: 1rem;
       font-weight: 900;
       letter-spacing: 0.4px;
@@ -181,8 +183,23 @@
 
     .banner-left-clock {
       display: flex;
-      align-items: center;
-      justify-content: flex-end;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .clock-top-caption {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #e0f2fe;
+      padding: 4px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
     }
 
     .clock-pill {
@@ -208,7 +225,7 @@
     .digital-clock-period {
       font-size: 0.85rem;
       font-weight: 800;
-      color: #fde68a;
+      color: #7dd3fc;
       background: rgba(255, 255, 255, 0.14);
       padding: 2px 8px;
       border-radius: 8px;
@@ -233,6 +250,7 @@
       }
       .banner-right-slot, .banner-left-clock {
         justify-content: center;
+        align-items: center;
       }
     }
 
@@ -251,10 +269,10 @@
       gap: 18px;
     }
     .brand-title { display: flex; align-items: center; gap: 16px; font-size: 1.6rem; font-weight: 800; color: var(--accent-gold); }
-    .brand-title i { background: rgba(125, 84, 48, 0.1); padding: 14px; border-radius: 16px; border: 1px solid rgba(125, 84, 48, 0.25); color: var(--accent-gold); }
+    .brand-title i { background: rgba(3, 105, 161, 0.1); padding: 14px; border-radius: 16px; border: 1px solid rgba(3, 105, 161, 0.25); color: var(--accent-gold); }
 
     .btn-top {
-      background: #fdfbf7;
+      background: #f0f8ff;
       border: 1px solid var(--card-border);
       color: var(--accent-gold);
       padding: 11px 20px;
@@ -265,20 +283,20 @@
       align-items: center;
       gap: 10px;
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+      box-shadow: 0 2px 5px rgba(3, 105, 161, 0.04);
     }
-    .btn-top:hover { background: var(--accent-gold); color: #fff; border-color: var(--accent-gold); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(125, 84, 48, 0.2); }
+    .btn-top:hover { background: var(--accent-gold); color: #fff; border-color: var(--accent-gold); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(3, 105, 161, 0.22); }
 
     .tabs-nav {
       display: flex;
       gap: 10px;
-      background: rgba(226, 213, 198, 0.5);
+      background: rgba(219, 234, 254, 0.65);
       padding: 10px;
       border-radius: 18px;
       margin-bottom: 24px;
       border: 1px solid var(--card-border);
       overflow-x: auto;
-      box-shadow: inset 0 2px 4px rgba(0,0,0,0.03);
+      box-shadow: inset 0 2px 4px rgba(3, 105, 161, 0.04);
     }
     .tab-btn {
       flex: 1;
@@ -297,11 +315,11 @@
       gap: 10px;
       white-space: nowrap;
     }
-    .tab-btn:hover { color: var(--accent-gold); background: rgba(255, 255, 255, 0.5); }
+    .tab-btn:hover { color: var(--accent-gold); background: rgba(255, 255, 255, 0.7); }
     .tab-btn.active {
       background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-hover));
       color: #fff;
-      box-shadow: 0 8px 20px rgba(125, 84, 48, 0.25);
+      box-shadow: 0 8px 20px rgba(3, 105, 161, 0.25);
     }
 
     .tab-content { display: none; animation: fadeIn 0.4s ease-in-out; }
@@ -319,15 +337,15 @@
       border: 1px solid var(--card-border);
       padding: 22px;
       border-radius: 18px;
-      border-right: 6px solid var(--accent-gold);
+      border-inline-start: 6px solid var(--accent-gold);
       box-shadow: var(--shadow-soft);
       backdrop-filter: blur(10px);
       transition: transform 0.3s;
     }
     .metric-card:hover { transform: translateY(-3px); }
-    .metric-card.green { border-right-color: #059669; }
-    .metric-card.blue { border-right-color: var(--accent-blue); }
-    .metric-card.purple { border-right-color: var(--accent-purple); }
+    .metric-card.green { border-inline-start-color: #0284c7; }
+    .metric-card.blue { border-inline-start-color: #0ea5e9; }
+    .metric-card.purple { border-inline-start-color: #1e40af; }
     .metric-title { font-size: 0.85rem; color: var(--text-sub); font-weight: 700; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
     .metric-val { font-size: 1.8rem; font-weight: 800; color: var(--text-main); }
 
@@ -354,7 +372,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      border-bottom: 2px solid rgba(160, 118, 84, 0.12);
+      border-bottom: 2px solid rgba(3, 105, 161, 0.14);
       padding-bottom: 14px;
     }
 
@@ -366,17 +384,17 @@
     .ui-input {
       width: 100%;
       padding: 13px 16px;
-      background: #faf6f0;
+      background: #f5faff;
       border: 1px solid var(--card-border);
       color: var(--text-main);
       border-radius: 14px;
       font-size: 0.98rem;
       outline: none;
       transition: all 0.3s;
-      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+      box-shadow: inset 0 2px 4px rgba(3, 105, 161, 0.03);
     }
-    .ui-input:focus { border-color: var(--accent-gold); box-shadow: 0 0 0 4px rgba(125, 84, 48, 0.12), inset 0 2px 4px rgba(0,0,0,0.02); background: #fff; }
-    .ui-input.readonly { background: #f0e9df; color: var(--accent-gold); font-weight: 800; }
+    .ui-input:focus { border-color: var(--accent-gold); box-shadow: 0 0 0 4px rgba(3, 105, 161, 0.12), inset 0 2px 4px rgba(3, 105, 161, 0.03); background: #fff; }
+    .ui-input.readonly { background: #e6f2fa; color: var(--accent-gold); font-weight: 800; }
 
     .btn-submit {
       width: 100%;
@@ -394,9 +412,9 @@
       gap: 12px;
       margin-top: 14px;
       transition: all 0.3s;
-      box-shadow: 0 8px 20px rgba(125, 84, 48, 0.25);
+      box-shadow: 0 8px 20px rgba(3, 105, 161, 0.25);
     }
-    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(125, 84, 48, 0.35); }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(3, 105, 161, 0.35); }
 
     .report-controls-bar {
       display: flex;
@@ -404,7 +422,7 @@
       gap: 10px;
       align-items: center;
       justify-content: space-between;
-      background: #faf6f0;
+      background: #f3f9fe;
       border: 1px solid var(--card-border);
       padding: 14px 16px;
       border-radius: 16px;
@@ -439,7 +457,7 @@
       align-items: center;
     }
     .btn-excel-lux {
-      background: linear-gradient(135deg, #047857, #065f46);
+      background: linear-gradient(135deg, #0284c7, #0369a1);
       color: #fff;
       border: none;
       padding: 10px 16px;
@@ -450,7 +468,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 4px 12px rgba(4, 120, 87, 0.22);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
       transition: all 0.2s;
     }
     .btn-excel-lux:hover { transform: translateY(-1px); opacity: 0.95; }
@@ -466,27 +484,96 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 4px 12px rgba(125, 84, 48, 0.22);
+      box-shadow: 0 4px 12px rgba(3, 105, 161, 0.22);
       transition: all 0.2s;
     }
     .btn-print-a4:hover { transform: translateY(-1px); opacity: 0.95; }
 
     .table-container { overflow-x: auto; border-radius: 14px; border: 1px solid var(--card-border); }
     table { width: 100%; border-collapse: collapse; background: #fff; }
-    th, td { padding: 15px 14px; text-align: right; border-bottom: 1px solid rgba(160, 118, 84, 0.1); font-size: 0.92rem; }
-    th { background: #f5eee6; color: var(--accent-gold); font-weight: 800; letter-spacing: 0.3px; }
-    tr:hover td { background: rgba(245, 238, 230, 0.4); }
+    th, td { padding: 15px 14px; text-align: start; border-bottom: 1px solid rgba(3, 105, 161, 0.1); font-size: 0.92rem; }
+    th { background: #e6f3fc; color: var(--accent-gold); font-weight: 800; letter-spacing: 0.3px; }
+    tr:hover td { background: rgba(224, 242, 254, 0.45); }
 
     .btn-group { display: flex; gap: 8px; }
-    .btn-act { border: none; padding: 8px 12px; border-radius: 10px; cursor: pointer; color: white; font-size: 0.88rem; font-weight: bold; transition: transform 0.2s, opacity 0.2s; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-act { border: none; padding: 8px 12px; border-radius: 10px; cursor: pointer; color: white; font-size: 0.88rem; font-weight: bold; transition: transform 0.2s, opacity 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-act:hover { transform: scale(1.05); opacity: 0.9; }
-    .btn-act.print { background: #059669; }
-    .btn-act.wa { background: #16a34a; }
-    .btn-act.edit { background: #d97706; }
+    .btn-act.print { background: #0369a1; }
+    .btn-act.wa { background: #0284c7; }
+    .btn-act.edit { background: #0ea5e9; }
     .btn-act.del { background: #dc2626; }
 
     .badge-status { padding: 5px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 800; display: inline-block; }
-    .st-ok { background: rgba(5, 150, 105, 0.12); color: #059669; border: 1px solid rgba(5, 150, 105, 0.2); }
+    .st-ok { background: rgba(3, 105, 161, 0.12); color: #0369a1; border: 1px solid rgba(3, 105, 161, 0.22); }
+
+    /* تنسيق بطاقة التحليل والرسم البياني الاحترافية */
+    .analytics-shell {
+      background: #ffffff;
+      border: 1px solid rgba(3, 105, 161, 0.18);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 18px 38px rgba(3, 105, 161, 0.08);
+    }
+    .analytics-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e2eff9;
+    }
+    .analytics-title-box h3 {
+      border: none !important;
+      padding: 0 !important;
+      margin: 0 0 4px 0 !important;
+      font-size: 1.35rem;
+      color: #0f2942;
+      font-weight: 900;
+    }
+    .analytics-subtitle {
+      font-size: 0.9rem;
+      color: #3b6384;
+      font-weight: 700;
+    }
+    .analytics-range-label {
+      font-size: 0.85rem;
+      color: #0369a1;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .analytics-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .ana-pill-btn {
+      background: #f4f9fd;
+      border: 1px solid #cbe3f6;
+      color: #0f2942;
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s;
+    }
+    .ana-pill-btn:hover, .ana-pill-btn.active {
+      background: #0369a1;
+      color: #ffffff;
+      border-color: #0369a1;
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      height: 410px;
+      width: 100%;
+      padding-top: 12px;
+    }
 
     @media print {
       body { background: white !important; color: black !important; padding: 0; }
@@ -504,7 +591,7 @@
       <div class="banner-user-side">
         <span>Eng. Omar</span>
         <i class="fa-solid fa-circle-check verified-badge" title="موثق"></i>
-        <span class="online-status"><span class="online-dot"></span>متصل</span>
+        <span class="online-status"><span class="online-dot"></span><span data-i18n="onlineStatus">متصل</span></span>
       </div>
 
       <div class="banner-center-title"></div>
@@ -544,8 +631,9 @@
       </div>
 
       <div class="banner-left-clock">
+        <div class="clock-top-caption" data-i18n="deptTitle">قسم الفريمات والتركيبات (SP9)</div>
         <div class="clock-pill">
-          <i class="fa-regular fa-clock" style="color:#fde68a;"></i>
+          <i class="fa-regular fa-clock" style="color:#7dd3fc;"></i>
           <span class="digital-clock-time" id="liveDigitalClock">12:00:00</span>
           <span class="digital-clock-period" id="liveClockPeriod">AM</span>
         </div>
@@ -557,122 +645,122 @@
     <div class="brand-title">
       <i class="fa-solid fa-shapes"></i>
       <div>
-        <div>قسم الفريمات والتركيبات (SP9)</div>
+        <div data-i18n="deptTitle">قسم الفريمات والتركيبات (SP9)</div>
       </div>
     </div>
   </div>
 
   <div class="tabs-nav">
-    <button class="tab-btn active" onclick="switchTab('tab-sales', this)"><i class="fa-solid fa-cash-register"></i> إدارة المبيعات</button>
-    <button class="tab-btn" onclick="switchTab('tab-search', this)"><i class="fa-solid fa-magnifying-glass"></i> البحث المتقدم</button>
-    <button class="tab-btn" onclick="switchTab('tab-monthly', this)"><i class="fa-solid fa-calendar-days"></i> الحصر والتقارير</button>
-    <button class="tab-btn" onclick="switchTab('tab-analytics', this)"><i class="fa-solid fa-chart-column"></i> التحليل والرسم البياني</button>
-    <button class="tab-btn" onclick="switchTab('tab-settings', this)"><i class="fa-solid fa-users-gear"></i> إدارة الموظفين</button>
+    <button class="tab-btn active" onclick="switchTab('tab-sales', this)"><i class="fa-solid fa-cash-register"></i> <span data-i18n="tabSales">إدارة المبيعات</span></button>
+    <button class="tab-btn" onclick="switchTab('tab-search', this)"><i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="tabSearch">البحث المتقدم</span></button>
+    <button class="tab-btn" onclick="switchTab('tab-monthly', this)"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="tabMonthly">الحصر والتقارير</span></button>
+    <button class="tab-btn" onclick="switchTab('tab-analytics', this)"><i class="fa-solid fa-chart-column"></i> <span data-i18n="tabAnalytics">التحليل والرسم البياني</span></button>
+    <button class="tab-btn" onclick="switchTab('tab-settings', this)"><i class="fa-solid fa-users-gear"></i> <span data-i18n="tabEmployees">إدارة الموظفين</span></button>
   </div>
 
   <!-- T1: تسجيل المبيعات -->
   <div id="tab-sales" class="tab-content active">
     <div class="metrics-grid">
       <div class="metric-card">
-        <div class="metric-title">مبيعات اليوم (عمليات)</div>
+        <div class="metric-title" data-i18n="statDayCount">مبيعات اليوم (عمليات)</div>
         <div class="metric-val" id="stat-day-count">0</div>
       </div>
       <div class="metric-card green">
-        <div class="metric-title">تحصيل اليوم الإجمالي</div>
+        <div class="metric-title" data-i18n="statDayCash">تحصيل اليوم الإجمالي</div>
         <div class="metric-val" id="stat-day-cash">0 ر.س</div>
       </div>
       <div class="metric-card blue">
-        <div class="metric-title">تحصيل الشهر الحالي</div>
+        <div class="metric-title" data-i18n="statMonthCash">تحصيل الشهر الحالي</div>
         <div class="metric-val" id="stat-month-cash">0 ر.س</div>
       </div>
       <div class="metric-card purple">
-        <div class="metric-title">إجمالي العملاء المسجلين</div>
+        <div class="metric-title" data-i18n="statTotalClients">إجمالي العملاء المسجلين</div>
         <div class="metric-val" id="stat-total-clients">0</div>
       </div>
     </div>
 
     <div class="layout-split">
       <div class="glass-card">
-        <h3 id="formTitle"><i class="fa-solid fa-user-plus"></i> تسجيل عملية فريمات جديدة</h3>
+        <h3 id="formTitle"><i class="fa-solid fa-user-plus"></i> <span data-i18n="formTitleAdd">تسجيل عملية فريمات جديدة</span></h3>
         <form id="sp9Form">
           <input type="hidden" id="editIdx" value="-1">
           
           <div class="form-grid-2">
             <div class="field-box">
-              <label>كود العميل</label>
+              <label data-i18n="labelInq">INQ</label>
               <input type="text" id="cCode" class="ui-input" required placeholder="">
             </div>
             <div class="field-box">
-              <label>تاريخ العملية</label>
+              <label data-i18n="labelDate">تاريخ العملية</label>
               <input type="date" id="cDate" class="ui-input" required>
             </div>
           </div>
 
           <div class="form-grid-2">
             <div class="field-box">
-              <label>اسم العميل</label>
+              <label data-i18n="labelClientName">اسم العميل</label>
               <input type="text" id="cName" class="ui-input" required placeholder="">
             </div>
             <div class="field-box">
-              <label>رقم الجوال</label>
+              <label data-i18n="labelPhone">رقم الجوال</label>
               <input type="tel" id="cPhone" class="ui-input" required placeholder="">
             </div>
           </div>
 
           <div class="form-grid-2">
             <div class="field-box">
-              <label>عدد فريم شبك</label>
+              <label data-i18n="labelNetQty">عدد فريم شبك</label>
               <input type="number" id="netQty" class="ui-input" min="0" step="any" placeholder="" oninput="calcTotals()">
             </div>
             <div class="field-box">
-              <label>سعر فريم الشبك (ر.س)</label>
+              <label data-i18n="labelNetPrice">سعر فريم الشبك (ر.س)</label>
               <input type="number" id="netPrice" class="ui-input" min="0" step="any" placeholder="" oninput="calcTotals()">
             </div>
           </div>
 
           <div class="form-grid-2">
             <div class="field-box">
-              <label>عدد فريم بلاك أوت</label>
+              <label data-i18n="labelBoQty">عدد فريم بلاك أوت</label>
               <input type="number" id="boQty" class="ui-input" min="0" step="any" placeholder="" oninput="calcTotals()">
             </div>
             <div class="field-box">
-              <label>سعر الفريم البلاك أوت (ر.س)</label>
+              <label data-i18n="labelBoPrice">سعر الفريم البلاك أوت (ر.س)</label>
               <input type="number" id="boPrice" class="ui-input" min="0" step="any" placeholder="" oninput="calcTotals()">
             </div>
           </div>
 
           <div class="form-grid-2">
             <div class="field-box">
-              <label>إجمالي المبلغ (Total)</label>
+              <label data-i18n="labelTotalCost">إجمالي المبلغ (Total)</label>
               <input type="number" id="totalCost" class="ui-input" min="0" step="any" placeholder="">
             </div>
             <div class="field-box">
-              <label>طريقة التحصيل</label>
+              <label data-i18n="labelPayMethod">طريقة التحصيل</label>
               <select id="payMethod" class="ui-input">
-                <option value="كاش / نقدي">كاش / نقدي</option>
-                <option value="شبكة">شبكة</option>
-                <option value="تحويل بنكي">تحويل بنكي</option>
+                <option value="كاش / نقدي" data-i18n="payCash">كاش / نقدي</option>
+                <option value="شبكة" data-i18n="payNetwork">شبكة</option>
+                <option value="تحويل بنكي" data-i18n="payTransfer">تحويل بنكي</option>
               </select>
             </div>
           </div>
 
-          <button type="submit" class="btn-submit" id="submitBtn"><i class="fa-solid fa-floppy-disk"></i> حفظ وترتيب العملية</button>
+          <button type="submit" class="btn-submit" id="submitBtn"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btnSaveSale">حفظ وترتيب العملية</span></button>
         </form>
       </div>
 
       <div class="glass-card">
-        <h3><i class="fa-solid fa-table-list"></i> سجل عملاء الفريمات (SP9)</h3>
+        <h3><i class="fa-solid fa-table-list"></i> <span data-i18n="salesRecordTitle">سجل عملاء الفريمات (SP9)</span></h3>
         <div class="table-container">
           <table>
             <thead>
               <tr>
-                <th>الكود</th>
-                <th>التاريخ</th>
-                <th>العميل والجوال</th>
-                <th>الكميات والأسعار</th>
-                <th>الإجمالي</th>
-                <th>الحالة</th>
-                <th class="no-print">إجراءات</th>
+                <th>INQ</th>
+                <th data-i18n="thDate">التاريخ</th>
+                <th data-i18n="thClientPhone">العميل والجوال</th>
+                <th data-i18n="thQtyPrices">الكميات والأسعار</th>
+                <th data-i18n="thTotal">الإجمالي</th>
+                <th data-i18n="thStatus">الحالة</th>
+                <th class="no-print" data-i18n="thActions">إجراءات</th>
               </tr>
             </thead>
             <tbody id="salesTableBody"></tbody>
@@ -685,7 +773,7 @@
   <!-- T2: البحث المتقدم -->
   <div id="tab-search" class="tab-content">
     <div class="glass-card">
-      <h3><i class="fa-solid fa-magnifying-glass"></i> البحث السريع المريح</h3>
+      <h3><i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="searchTitle">البحث السريع المريح</span></h3>
       <div style="margin-bottom: 20px;">
         <input type="text" id="searchInput" class="ui-input" placeholder="" oninput="filterSearchTable()">
       </div>
@@ -693,14 +781,14 @@
         <table>
           <thead>
             <tr>
-              <th>الكود</th>
-              <th>العميل</th>
-              <th>الجوال</th>
-              <th>التاريخ</th>
-              <th>شبك</th>
-              <th>بلاك أوت</th>
-              <th>الإجمالي</th>
-              <th class="no-print">الواتساب</th>
+              <th>INQ</th>
+              <th data-i18n="thClient">العميل</th>
+              <th data-i18n="thPhone">الجوال</th>
+              <th data-i18n="thDate">التاريخ</th>
+              <th data-i18n="thNet">شبك</th>
+              <th data-i18n="thBlackout">بلاك أوت</th>
+              <th data-i18n="thTotal">الإجمالي</th>
+              <th class="no-print" data-i18n="thWhatsapp">الواتساب</th>
             </tr>
           </thead>
           <tbody id="searchTableBody"></tbody>
@@ -713,27 +801,27 @@
   <div id="tab-monthly" class="tab-content">
     <div class="glass-card">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
-        <h3><i class="fa-solid fa-calendar-days"></i> حصر المبيعات والتقارير</h3>
+        <h3><i class="fa-solid fa-calendar-days"></i> <span data-i18n="reportTitle">حصر المبيعات والتقارير</span></h3>
         <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-          <label for="filterMonthYear" style="font-weight: 700; color: var(--text-sub); font-size: 0.92rem;">تقويم الشهر والسنة:</label>
+          <label for="filterMonthYear" style="font-weight: 700; color: var(--text-sub); font-size: 0.92rem;" data-i18n="labelCalendarMonth">تقويم الشهر والسنة:</label>
           <input type="month" id="filterMonthYear" class="ui-input" style="width:auto;" onchange="onPeriodMonthChange()">
         </div>
       </div>
 
       <div class="report-controls-bar no-print">
         <div class="report-scope-group">
-          <button type="button" class="report-scope-btn active" id="scopeBtnMonth" onclick="setReportScope('month')">شهر محدد</button>
-          <button type="button" class="report-scope-btn" id="scopeBtn3Months" onclick="setReportScope('3months')">3 شهور</button>
-          <button type="button" class="report-scope-btn" id="scopeBtnYear" onclick="setReportScope('year')">سنة كاملة</button>
-          <button type="button" class="report-scope-btn" id="scopeBtnAll" onclick="setReportScope('all')">جميع البيانات</button>
+          <button type="button" class="report-scope-btn active" id="scopeBtnMonth" onclick="setReportScope('month')" data-i18n="scopeMonth">شهر محدد</button>
+          <button type="button" class="report-scope-btn" id="scopeBtn3Months" onclick="setReportScope('3months')" data-i18n="scope3Months">3 شهور</button>
+          <button type="button" class="report-scope-btn" id="scopeBtnYear" onclick="setReportScope('year')" data-i18n="scopeYear">سنة كاملة</button>
+          <button type="button" class="report-scope-btn" id="scopeBtnAll" onclick="setReportScope('all')" data-i18n="scopeAll">جميع البيانات</button>
         </div>
 
         <div class="report-export-group">
           <button type="button" class="btn-excel-lux" onclick="exportLuxuryExcelReport()">
-            <i class="fa-solid fa-file-excel"></i> تصدير شيت إكسيل مفصل
+            <i class="fa-solid fa-file-excel"></i> <span data-i18n="btnExportExcel">تصدير شيت إكسيل مفصل</span>
           </button>
           <button type="button" class="btn-print-a4" onclick="printFormattedA4Report()">
-            <i class="fa-solid fa-print"></i> طباعة منسقة A4
+            <i class="fa-solid fa-print"></i> <span data-i18n="btnPrintA4">طباعة منسقة A4</span>
           </button>
         </div>
       </div>
@@ -744,70 +832,104 @@
         <table>
           <thead>
             <tr>
-              <th>الكود</th>
-              <th>التاريخ</th>
-              <th>العميل</th>
-              <th>الجوال</th>
-              <th>شبك (عدد / سعر)</th>
-              <th>بلاك أوت (عدد / سعر)</th>
-              <th>الدفع</th>
-              <th>الإجمالي</th>
+              <th>INQ</th>
+              <th data-i18n="thDate">التاريخ</th>
+              <th data-i18n="thClient">العميل</th>
+              <th data-i18n="thPhone">الجوال</th>
+              <th data-i18n="thNetQtyPrice">شبك (عدد / سعر)</th>
+              <th data-i18n="thBoQtyPrice">بلاك أوت (عدد / سعر)</th>
+              <th data-i18n="thPay">الدفع</th>
+              <th data-i18n="thTotal">الإجمالي</th>
             </tr>
           </thead>
           <tbody id="periodTableBody"></tbody>
         </table>
       </div>
 
-      <div style="margin-top: 24px; background: rgba(125, 84, 48, 0.08); border: 1px solid rgba(125, 84, 48, 0.25); padding: 18px; border-radius: 14px; display: flex; justify-content: space-between; font-weight: bold; color: var(--accent-gold); font-size: 1.1rem; flex-wrap: wrap; gap: 12px;">
-        <div>إجمالي المبيعات: <span id="periodTotalSum">0</span> ر.س</div>
-        <div>عدد العمليات: <span id="periodCountSum">0</span></div>
-        <div>إجمالي الفريمات: <span id="periodFramesSum">0</span></div>
+      <div style="margin-top: 24px; background: rgba(3, 105, 161, 0.08); border: 1px solid rgba(3, 105, 161, 0.25); padding: 18px; border-radius: 14px; display: flex; justify-content: space-between; font-weight: bold; color: var(--accent-gold); font-size: 1.1rem; flex-wrap: wrap; gap: 12px;">
+        <div><span data-i18n="sumTotalSales">إجمالي المبيعات:</span> <span id="periodTotalSum">0</span> <span data-i18n="currency">ر.س</span></div>
+        <div><span data-i18n="sumCountOps">عدد العمليات:</span> <span id="periodCountSum">0</span></div>
+        <div><span data-i18n="sumTotalFrames">إجمالي الفريمات:</span> <span id="periodFramesSum">0</span></div>
       </div>
 
       <div style="margin-top: 40px; border-top: 2px solid var(--accent-gold); padding-top: 15px; display: flex; justify-content: space-between; font-weight: bold; color: var(--accent-gold);">
-        <div>تاريخ الطباعة: <span id="printDateStamp"></span></div>
-        <div>إشراف مهندس عمر</div>
-        <div>قسم الفريمات SP9</div>
+        <div><span data-i18n="printDateLabel">تاريخ الطباعة:</span> <span id="printDateStamp"></span></div>
+        <div data-i18n="supervisionLabel">إشراف مهندس عمر</div>
+        <div data-i18n="deptShort">قسم الفريمات SP9</div>
       </div>
     </div>
   </div>
 
-  <!-- T4: التحليل -->
+  <!-- T4: التحليل والرسم البياني -->
   <div id="tab-analytics" class="tab-content">
-    <div class="glass-card">
-      <h3><i class="fa-solid fa-chart-column"></i> مقارنة الشهور والمبيعات</h3>
-      <div style="position: relative; height:360px; width:100%;">
+    <div class="analytics-shell">
+      <div class="analytics-header">
+        <div class="analytics-title-box">
+          <h3><i class="fa-solid fa-chart-column" style="color:#0369a1;"></i> <span data-i18n="analyticsTitle">تحليل الأداء الشهري والمبيعات</span></h3>
+          <div class="analytics-subtitle" data-i18n="analyticsSubtitle">تحليل دقيق لإجمالي المبيعات وعدد الفريمات لكل شهر</div>
+          <div class="analytics-range-label" id="analyticsRangeText"></div>
+        </div>
+        <div class="analytics-toolbar">
+          <button type="button" class="ana-pill-btn active" id="anaBtn12" onclick="setAnalyticsMode('last12')">
+            <i class="fa-regular fa-calendar"></i> <span data-i18n="anaLast12">آخر 12 شهر</span>
+          </button>
+          <button type="button" class="ana-pill-btn" id="anaBtnAll" onclick="setAnalyticsMode('all')">
+            <i class="fa-solid fa-layer-group"></i> <span data-i18n="anaAllMonths">جميع الأشهر</span>
+          </button>
+          <button type="button" class="ana-pill-btn" onclick="exportAnalyticsCSV()">
+            <i class="fa-solid fa-arrow-up-from-bracket"></i> <span data-i18n="anaExport">تصدير</span>
+          </button>
+        </div>
+      </div>
+      <div class="chart-canvas-wrap">
         <canvas id="salesChart"></canvas>
       </div>
     </div>
   </div>
 
-  <!-- T5: الموظفين -->
+  <!-- T5: الموظفين + اختيار اللغات -->
   <div id="tab-settings" class="tab-content">
+    <div class="glass-card" style="margin-bottom: 24px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <h3 style="margin-bottom: 6px; border: none; padding: 0;"><i class="fa-solid fa-language"></i> <span data-i18n="langSectionTitle">إعدادات لغة النظام (اختياري)</span></h3>
+          <p style="font-size: 0.9rem; color: var(--text-sub); font-weight: 600;" data-i18n="langSectionDesc">اختر لغة العرض المناسبة وسيتم تحديث جميع القوائم والصفحات فوراً</p>
+        </div>
+        <div style="min-width: 240px;">
+          <select id="languageSelector" class="ui-input" onchange="changeAppLanguage(this.value)" style="font-weight: 800; color: #0369a1; cursor: pointer;">
+            <option value="ar">🇸🇦 العربية (Arabic)</option>
+            <option value="en">🇬🇧 English (الإنجليزية)</option>
+            <option value="ur">🇵🇰 اردو (Urdu)</option>
+            <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
     <div class="layout-split">
       <div class="glass-card">
-        <h3><i class="fa-solid fa-user-gear"></i> إضافة موظف</h3>
+        <h3><i class="fa-solid fa-user-gear"></i> <span data-i18n="addEmpTitle">إضافة موظف</span></h3>
         <form id="empForm">
           <div class="field-box">
-            <label>اسم الموظف</label>
+            <label data-i18n="labelEmpName">اسم الموظف</label>
             <input type="text" id="empName" class="ui-input" required placeholder="">
           </div>
           <div class="field-box">
-            <label>المسمى الوظيفي</label>
+            <label data-i18n="labelEmpRole">المسمى الوظيفي</label>
             <input type="text" id="empRole" class="ui-input" required placeholder="">
           </div>
-          <button type="submit" class="btn-submit"><i class="fa-solid fa-plus"></i> إضافة للسجل</button>
+          <button type="submit" class="btn-submit"><i class="fa-solid fa-plus"></i> <span data-i18n="btnAddEmp">إضافة للسجل</span></button>
         </form>
       </div>
       <div class="glass-card">
-        <h3><i class="fa-solid fa-users"></i> قائمة الموظفين</h3>
+        <h3><i class="fa-solid fa-users"></i> <span data-i18n="empListTitle">قائمة الموظفين</span></h3>
         <div class="table-container">
           <table>
             <thead>
               <tr>
-                <th>اسم الموظف</th>
-                <th>المسمى الوظيفي</th>
-                <th>إجراءات</th>
+                <th data-i18n="thEmpName">اسم الموظف</th>
+                <th data-i18n="thEmpRole">المسمى الوظيفي</th>
+                <th data-i18n="thActions">إجراءات</th>
               </tr>
             </thead>
             <tbody id="empTableBody"></tbody>
@@ -818,11 +940,393 @@
   </div>
 
   <script>
+    if (window.ChartDataLabels) {
+      Chart.register(ChartDataLabels);
+    }
+
     let salesData = JSON.parse(localStorage.getItem('tc24_sp9_sales')) || [];
     let empData = JSON.parse(localStorage.getItem('tc24_sp9_emps')) || [{ name: 'مهندس عمر', role: 'مشرف قسم الفريمات SP9' }];
+    let currentLang = localStorage.getItem('tc24_sp9_lang') || 'ar';
     let chartInstance = null;
     let currentReportScope = 'month';
+    let currentAnalyticsMode = 'last12';
     let manualTotalOverride = false;
+
+    const translations = {
+      ar: {
+        dir: 'rtl',
+        onlineStatus: 'متصل',
+        deptTitle: 'قسم الفريمات والتركيبات (SP9)',
+        tabSales: 'إدارة المبيعات',
+        tabSearch: 'البحث المتقدم',
+        tabMonthly: 'الحصر والتقارير',
+        tabAnalytics: 'التحليل والرسم البياني',
+        tabEmployees: 'إدارة الموظفين',
+        statDayCount: 'مبيعات اليوم (عمليات)',
+        statDayCash: 'تحصيل اليوم الإجمالي',
+        statMonthCash: 'تحصيل الشهر الحالي',
+        statTotalClients: 'إجمالي العملاء المسجلين',
+        formTitleAdd: 'تسجيل عملية فريمات جديدة',
+        formTitleEdit: 'تعديل عملية العميل',
+        labelInq: 'INQ',
+        labelDate: 'تاريخ العملية',
+        labelClientName: 'اسم العميل',
+        labelPhone: 'رقم الجوال',
+        labelNetQty: 'عدد فريم شبك',
+        labelNetPrice: 'سعر فريم الشبك (ر.س)',
+        labelBoQty: 'عدد فريم بلاك أوت',
+        labelBoPrice: 'سعر الفريم البلاك أوت (ر.س)',
+        labelTotalCost: 'إجمالي المبلغ (Total)',
+        labelPayMethod: 'طريقة التحصيل',
+        payCash: 'كاش / نقدي',
+        payNetwork: 'شبكة',
+        payTransfer: 'تحويل بنكي',
+        btnSaveSale: 'حفظ وترتيب العملية',
+        btnUpdateSale: 'تحديث بيانات العملية',
+        salesRecordTitle: 'سجل عملاء الفريمات (SP9)',
+        thDate: 'التاريخ',
+        thClientPhone: 'العميل والجوال',
+        thQtyPrices: 'الكميات والأسعار',
+        thTotal: 'الإجمالي',
+        thStatus: 'الحالة',
+        thActions: 'إجراءات',
+        statusSaved: 'مسجل',
+        searchTitle: 'البحث السريع المريح',
+        thClient: 'العميل',
+        thPhone: 'الجوال',
+        thNet: 'شبك',
+        thBlackout: 'بلاك أوت',
+        thWhatsapp: 'الواتساب',
+        reportTitle: 'حصر المبيعات والتقارير',
+        labelCalendarMonth: 'تقويم الشهر والسنة:',
+        scopeMonth: 'شهر محدد',
+        scope3Months: '3 شهور',
+        scopeYear: 'سنة كاملة',
+        scopeAll: 'جميع البيانات',
+        btnExportExcel: 'تصدير شيت إكسيل مفصل',
+        btnPrintA4: 'طباعة منسقة A4',
+        thNetQtyPrice: 'شبك (عدد / سعر)',
+        thBoQtyPrice: 'بلاك أوت (عدد / سعر)',
+        thPay: 'الدفع',
+        sumTotalSales: 'إجمالي المبيعات:',
+        sumCountOps: 'عدد العمليات:',
+        sumTotalFrames: 'إجمالي الفريمات:',
+        currency: 'ر.س',
+        printDateLabel: 'تاريخ الطباعة:',
+        supervisionLabel: 'إشراف مهندس عمر',
+        deptShort: 'قسم الفريمات SP9',
+        analyticsTitle: 'تحليل الأداء الشهري والمبيعات',
+        analyticsSubtitle: 'تحليل دقيق لإجمالي المبيعات وعدد الفريمات لكل شهر',
+        anaLast12: 'آخر 12 شهر',
+        anaAllMonths: 'جميع الأشهر',
+        anaExport: 'تصدير',
+        langSectionTitle: 'إعدادات لغة النظام (اختياري)',
+        langSectionDesc: 'اختر لغة العرض المناسبة وسيتم تحديث جميع القوائم والصفحات فوراً',
+        addEmpTitle: 'إضافة موظف',
+        labelEmpName: 'اسم الموظف',
+        labelEmpRole: 'المسمى الوظيفي',
+        btnAddEmp: 'إضافة للسجل',
+        empListTitle: 'قائمة الموظفين',
+        thEmpName: 'اسم الموظف',
+        thEmpRole: 'المسمى الوظيفي',
+        btnDelete: 'حذف',
+        netLabel: 'شبك',
+        boLabel: 'بلاك أوت',
+        chartDatasetLabel: 'إجمالي المبيعات (ر.س)',
+        chartOpsLabel: 'العمليات',
+        chartFramesLabel: 'الفريمات'
+      },
+      en: {
+        dir: 'ltr',
+        onlineStatus: 'Online',
+        deptTitle: 'Frames & Installations Dept (SP9)',
+        tabSales: 'Sales Management',
+        tabSearch: 'Advanced Search',
+        tabMonthly: 'Reports & Summary',
+        tabAnalytics: 'Analytics & Charts',
+        tabEmployees: 'Employees & Settings',
+        statDayCount: "Today's Sales (Orders)",
+        statDayCash: "Today's Total Collection",
+        statMonthCash: 'Current Month Collection',
+        statTotalClients: 'Total Registered Clients',
+        formTitleAdd: 'Register New Frame Order',
+        formTitleEdit: 'Edit Client Order',
+        labelInq: 'INQ',
+        labelDate: 'Order Date',
+        labelClientName: 'Client Name',
+        labelPhone: 'Mobile Number',
+        labelNetQty: 'Mesh Frame Qty',
+        labelNetPrice: 'Mesh Frame Price (SAR)',
+        labelBoQty: 'Blackout Frame Qty',
+        labelBoPrice: 'Blackout Frame Price (SAR)',
+        labelTotalCost: 'Total Amount',
+        labelPayMethod: 'Payment Method',
+        payCash: 'Cash',
+        payNetwork: 'POS / Card',
+        payTransfer: 'Bank Transfer',
+        btnSaveSale: 'Save & Arrange Order',
+        btnUpdateSale: 'Update Order Details',
+        salesRecordTitle: 'Frames Clients Log (SP9)',
+        thDate: 'Date',
+        thClientPhone: 'Client & Mobile',
+        thQtyPrices: 'Quantities & Prices',
+        thTotal: 'Total',
+        thStatus: 'Status',
+        thActions: 'Actions',
+        statusSaved: 'Saved',
+        searchTitle: 'Fast & Easy Search',
+        thClient: 'Client',
+        thPhone: 'Mobile',
+        thNet: 'Mesh',
+        thBlackout: 'Blackout',
+        thWhatsapp: 'WhatsApp',
+        reportTitle: 'Sales Inventory & Reports',
+        labelCalendarMonth: 'Month & Year:',
+        scopeMonth: 'Specific Month',
+        scope3Months: '3 Months',
+        scopeYear: 'Full Year',
+        scopeAll: 'All Data',
+        btnExportExcel: 'Export Detailed Excel',
+        btnPrintA4: 'Print A4 Report',
+        thNetQtyPrice: 'Mesh (Qty / Price)',
+        thBoQtyPrice: 'Blackout (Qty / Price)',
+        thPay: 'Payment',
+        sumTotalSales: 'Total Sales:',
+        sumCountOps: 'Orders Count:',
+        sumTotalFrames: 'Total Frames:',
+        currency: 'SAR',
+        printDateLabel: 'Print Date:',
+        supervisionLabel: 'Supervised by Eng. Omar',
+        deptShort: 'Frames Dept SP9',
+        analyticsTitle: 'Monthly Sales Performance Analysis',
+        analyticsSubtitle: 'Accurate monthly breakdown of total sales and frame quantities',
+        anaLast12: 'Last 12 Months',
+        anaAllMonths: 'All Months',
+        anaExport: 'Export',
+        langSectionTitle: 'System Language Settings (Optional)',
+        langSectionDesc: 'Select your preferred language to update all tabs and menus immediately',
+        addEmpTitle: 'Add Employee',
+        labelEmpName: 'Employee Name',
+        labelEmpRole: 'Job Title',
+        btnAddEmp: 'Add to Record',
+        empListTitle: 'Employees List',
+        thEmpName: 'Employee Name',
+        thEmpRole: 'Job Title',
+        btnDelete: 'Delete',
+        netLabel: 'Mesh',
+        boLabel: 'Blackout',
+        chartDatasetLabel: 'Total Sales (SAR)',
+        chartOpsLabel: 'Orders',
+        chartFramesLabel: 'Frames'
+      },
+      ur: {
+        dir: 'rtl',
+        onlineStatus: 'آن لائن',
+        deptTitle: 'فریمز اور انسٹالیشن سیکشن (SP9)',
+        tabSales: 'سیلز مینجمنٹ',
+        tabSearch: 'ایڈوانس سرچ',
+        tabMonthly: 'رپورٹس اور حساب',
+        tabAnalytics: 'تجزیہ اور چارٹس',
+        tabEmployees: 'ملازمین اور ترتیبات',
+        statDayCount: 'آج کی فروخت (آرڈرز)',
+        statDayCash: 'آج کی کل وصولی',
+        statMonthCash: 'موجودہ مہینے کی وصولی',
+        statTotalClients: 'کل رجسٹرڈ کلائنٹس',
+        formTitleAdd: 'نیا فریم آرڈر درج کریں',
+        formTitleEdit: 'کلائنٹ آرڈر میں ترمیم کریں',
+        labelInq: 'INQ',
+        labelDate: 'آرڈر کی تاریخ',
+        labelClientName: 'کلائنٹ کا نام',
+        labelPhone: 'موبائل نمبر',
+        labelNetQty: 'جالی فریم کی تعداد',
+        labelNetPrice: 'جالی فریم کی قیمت (SAR)',
+        labelBoQty: 'بلیک آؤٹ فریم کی تعداد',
+        labelBoPrice: 'بلیک آؤٹ فریم کی قیمت (SAR)',
+        labelTotalCost: 'کل رقم (Total)',
+        labelPayMethod: 'ادائیگی کا طریقہ',
+        payCash: 'نقد / کیش',
+        payNetwork: 'کارڈ / نیٹ ورک',
+        payTransfer: 'بینک ٹرانسفر',
+        btnSaveSale: 'محفوظ کریں',
+        btnUpdateSale: 'تفصیلات اپ ڈیٹ کریں',
+        salesRecordTitle: 'فریم کلائنٹس ریکارڈ (SP9)',
+        thDate: 'تاریخ',
+        thClientPhone: 'کلائنٹ اور موبائل',
+        thQtyPrices: 'تعداد اور قیمتیں',
+        thTotal: 'کل رقم',
+        thStatus: 'حالت',
+        thActions: 'کارروائی',
+        statusSaved: 'محفوظ',
+        searchTitle: 'تیز اور آسان تلاش',
+        thClient: 'کلائنٹ',
+        thPhone: 'موبائل',
+        thNet: 'جالی',
+        thBlackout: 'بلیک آؤٹ',
+        thWhatsapp: 'واٹس ایپ',
+        reportTitle: 'فروخت کا حساب اور رپورٹس',
+        labelCalendarMonth: 'مہینہ اور سال:',
+        scopeMonth: 'مخصوص مہینہ',
+        scope3Months: '3 مہینے',
+        scopeYear: 'پورا سال',
+        scopeAll: 'تمام ڈیٹا',
+        btnExportExcel: 'تفصیلی ایکسل شیٹ ایکسپورٹ',
+        btnPrintA4: 'A4 رپورٹ پرنٹ کریں',
+        thNetQtyPrice: 'جالی (تعداد / قیمت)',
+        thBoQtyPrice: 'بلیک آؤٹ (تعداد / قیمت)',
+        thPay: 'ادائیگی',
+        sumTotalSales: 'کل فروخت:',
+        sumCountOps: 'آرڈرز کی تعداد:',
+        sumTotalFrames: 'کل فریمز:',
+        currency: 'SAR',
+        printDateLabel: 'پرنٹ کی تاریخ:',
+        supervisionLabel: 'زیر نگرانی انجینئر عمر',
+        deptShort: 'فریم سیکشن SP9',
+        analyticsTitle: 'ماہانہ کارکردگی اور فروخت کا تجزیہ',
+        analyticsSubtitle: 'ہر مہینے کی کل فروخت اور فریموں کا درست تجزیہ',
+        anaLast12: 'آخری 12 مہینے',
+        anaAllMonths: 'تمام مہینے',
+        anaExport: 'ایکسپورٹ',
+        langSectionTitle: 'سسٹم کی زبان منتخب کریں (اختیاری)',
+        langSectionDesc: 'اپنی پسندیدہ زبان منتخب کریں، تمام صفحات فوری طور پر تبدیل ہو جائیں گے',
+        addEmpTitle: 'ملازم شامل کریں',
+        labelEmpName: 'ملازم کا نام',
+        labelEmpRole: 'عہدہ',
+        btnAddEmp: 'ریکارڈ میں شامل کریں',
+        empListTitle: 'ملازمین کی فہرست',
+        thEmpName: 'ملازم کا نام',
+        thEmpRole: 'عہدہ',
+        btnDelete: 'حذف کریں',
+        netLabel: 'جالی',
+        boLabel: 'بلیک آؤٹ',
+        chartDatasetLabel: 'کل فروخت (SAR)',
+        chartOpsLabel: 'آرڈرز',
+        chartFramesLabel: 'فریمز'
+      },
+      hi: {
+        dir: 'ltr',
+        onlineStatus: 'ऑनलाइन',
+        deptTitle: 'फ्रेम्स और इंस्टॉलेशन विभाग (SP9)',
+        tabSales: 'बिक्री प्रबंधन',
+        tabSearch: 'एडवांस खोज',
+        tabMonthly: 'रिपोर्ट और सारांश',
+        tabAnalytics: 'विश्लेषण और चार्ट',
+        tabEmployees: 'कर्मचारी और सेटिंग्स',
+        statDayCount: 'आज की बिक्री (ऑर्डर)',
+        statDayCash: 'आज का कुल संग्रह',
+        statMonthCash: 'वर्तमान माह का संग्रह',
+        statTotalClients: 'कुल पंजीकृत ग्राहक',
+        formTitleAdd: 'नया फ्रेम ऑर्डर दर्ज करें',
+        formTitleEdit: 'ग्राहक ऑर्डर संपादित करें',
+        labelInq: 'INQ',
+        labelDate: 'ऑर्डर की तारीख',
+        labelClientName: 'ग्राहक का नाम',
+        labelPhone: 'मोबाइल नंबर',
+        labelNetQty: 'जाली फ्रेम संख्या',
+        labelNetPrice: 'जाली फ्रेम मूल्य (SAR)',
+        labelBoQty: 'ब्लैकआउट फ्रेम संख्या',
+        labelBoPrice: 'ब्लैकआउट फ्रेम मूल्य (SAR)',
+        labelTotalCost: 'कुल राशि (Total)',
+        labelPayMethod: 'भुगतान का तरीका',
+        payCash: 'नकद (Cash)',
+        payNetwork: 'कार्ड / नेटवर्क',
+        payTransfer: 'बैंक ट्रांसफर',
+        btnSaveSale: 'ऑर्डर सहेजें',
+        btnUpdateSale: 'ऑर्डर अपडेट करें',
+        salesRecordTitle: 'फ्रेम्स ग्राहक रिकॉर्ड (SP9)',
+        thDate: 'तारीख',
+        thClientPhone: 'ग्राहक और मोबाइल',
+        thQtyPrices: 'मात्रा और मूल्य',
+        thTotal: 'कुल राशि',
+        thStatus: 'स्थिति',
+        thActions: 'कार्रवाई',
+        statusSaved: 'सहेजा गया',
+        searchTitle: 'तेज़ और आसान खोज',
+        thClient: 'ग्राहक',
+        thPhone: 'मोबाइल',
+        thNet: 'जाली',
+        thBlackout: 'ब्लैकआउट',
+        thWhatsapp: 'व्हाट्सएप',
+        reportTitle: 'बिक्री विवरण और रिपोर्ट',
+        labelCalendarMonth: 'महीना और वर्ष:',
+        scopeMonth: 'चयनित महीना',
+        scope3Months: '3 महीने',
+        scopeYear: 'पूरा वर्ष',
+        scopeAll: 'सभी डेटा',
+        btnExportExcel: 'विस्तृत एक्सेल एक्सपोर्ट करें',
+        btnPrintA4: 'A4 रिपोर्ट प्रिंट करें',
+        thNetQtyPrice: 'जाली (मात्रा / मूल्य)',
+        thBoQtyPrice: 'ब्लैकआउट (मात्रा / मूल्य)',
+        thPay: 'भुगतान',
+        sumTotalSales: 'कुल बिक्री:',
+        sumCountOps: 'ऑर्डर संख्या:',
+        sumTotalFrames: 'कुल फ्रेम्स:',
+        currency: 'SAR',
+        printDateLabel: 'प्रिंट तिथि:',
+        supervisionLabel: 'इंजीनियर उमर की देखरेख में',
+        deptShort: 'फ्रेम्स विभाग SP9',
+        analyticsTitle: 'मासिक बिक्री प्रदर्शन विश्लेषण',
+        analyticsSubtitle: 'प्रत्येक माह की कुल बिक्री और फ्रेम मात्रा का सटीक विश्लेषण',
+        anaLast12: 'पिछले 12 महीने',
+        anaAllMonths: 'सभी महीने',
+        anaExport: 'एक्सपोर्ट',
+        langSectionTitle: 'सिस्टम भाषा सेटिंग्स (वैकल्पिक)',
+        langSectionDesc: 'अपनी पसंदीदा भाषा चुनें, सभी पेज तुरंत अपडेट हो जाएंगे',
+        addEmpTitle: 'कर्मचारी जोड़ें',
+        labelEmpName: 'कर्मचारी का नाम',
+        labelEmpRole: 'पद का नाम',
+        btnAddEmp: 'रिकॉर्ड में जोड़ें',
+        empListTitle: 'कर्मचारियों की सूची',
+        thEmpName: 'कर्मचारी का नाम',
+        thEmpRole: 'पद का नाम',
+        btnDelete: 'हटाएं',
+        netLabel: 'जाली',
+        boLabel: 'ब्लैकआउट',
+        chartDatasetLabel: 'कुल बिक्री (SAR)',
+        chartOpsLabel: 'ऑर्डर',
+        chartFramesLabel: 'फ्रेम्स'
+      }
+    };
+
+    function t(key) {
+      const pack = translations[currentLang] || translations.ar;
+      return pack[key] || translations.ar[key] || key;
+    }
+
+    function changeAppLanguage(lang) {
+      if (!translations[lang]) lang = 'ar';
+      currentLang = lang;
+      localStorage.setItem('tc24_sp9_lang', lang);
+
+      const pack = translations[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = pack.dir;
+
+      const sel = document.getElementById('languageSelector');
+      if (sel) sel.value = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (pack[key]) {
+          el.textContent = pack[key];
+        }
+      });
+
+      const isEditing = parseInt(document.getElementById('editIdx').value, 10) > -1;
+      document.getElementById('formTitle').innerHTML = isEditing
+        ? `<i class="fa-solid fa-user-pen"></i> <span>${t('formTitleEdit')}</span>`
+        : `<i class="fa-solid fa-user-plus"></i> <span>${t('formTitleAdd')}</span>`;
+      document.getElementById('submitBtn').innerHTML = isEditing
+        ? `<i class="fa-solid fa-check-double"></i> <span>${t('btnUpdateSale')}</span>`
+        : `<i class="fa-solid fa-floppy-disk"></i> <span>${t('btnSaveSale')}</span>`;
+
+      renderSalesTable();
+      filterSearchTable();
+      renderPeriodReport();
+      renderEmps();
+      if (document.getElementById('tab-analytics').classList.contains('active')) {
+        renderAnalyticsChart();
+      }
+    }
 
     const nowInit = new Date();
     document.getElementById('cDate').valueAsDate = nowInit;
@@ -837,6 +1341,13 @@
     function formatMoney2(val) {
       const n = Number(val) || 0;
       return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatCompactChartVal(val) {
+      const n = Number(val) || 0;
+      if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+      if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+      return n.toLocaleString('en-US', { maximumFractionDigits: 1 });
     }
 
     function updateDigitalClock12() {
@@ -923,8 +1434,8 @@
       });
 
       document.getElementById('stat-day-count').innerText = dayCount;
-      document.getElementById('stat-day-cash').innerText = formatMoney2(dayCash) + ' ر.س';
-      document.getElementById('stat-month-cash').innerText = formatMoney2(monthCash) + ' ر.س';
+      document.getElementById('stat-day-cash').innerText = formatMoney2(dayCash) + ' ' + t('currency');
+      document.getElementById('stat-month-cash').innerText = formatMoney2(monthCash) + ' ' + t('currency');
       document.getElementById('stat-total-clients').innerText = salesData.length;
     }
 
@@ -944,15 +1455,15 @@
             <td><strong style="color:var(--accent-gold);">${item.code}</strong></td>
             <td>${item.date}</td>
             <td><strong>${item.name}</strong><br><small style="color:var(--text-sub);">${item.phone}</small></td>
-            <td>شبك: ${formatNum(nQty)} (${formatNum(nPrice)})<br>بلاك أوت: ${formatNum(bQty)} (${formatNum(bPrice)})</td>
-            <td><strong>${formatMoney2(totalAmt)} ر.س</strong><br><small style="color:var(--text-sub);">${item.payMethod || ''}</small></td>
-            <td><span class="badge-status st-ok">مسجل</span></td>
+            <td>${t('netLabel')}: ${formatNum(nQty)} (${formatNum(nPrice)})<br>${t('boLabel')}: ${formatNum(bQty)} (${formatNum(bPrice)})</td>
+            <td><strong>${formatMoney2(totalAmt)} ${t('currency')}</strong><br><small style="color:var(--text-sub);">${item.payMethod || ''}</small></td>
+            <td><span class="badge-status st-ok">${t('statusSaved')}</span></td>
             <td class="no-print">
               <div class="btn-group">
-                <button class="btn-act print" onclick="printSingleInvoice(${index})" title="طباعة"><i class="fa-solid fa-print"></i></button>
-                <button class="btn-act wa" onclick="sendWhatsappMsg(${index})" title="واتساب"><i class="fa-brands fa-whatsapp"></i></button>
-                <button class="btn-act edit" onclick="editSaleItem(${index})" title="تعديل"><i class="fa-solid fa-pen"></i></button>
-                <button class="btn-act del" onclick="deleteSaleItem(${index})" title="حذف"><i class="fa-solid fa-trash"></i></button>
+                <button class="btn-act print" onclick="printSingleInvoice(${index})" title="Print"><i class="fa-solid fa-print"></i></button>
+                <button class="btn-act wa" onclick="sendWhatsappMsg(${index})" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+                <button class="btn-act edit" onclick="editSaleItem(${index})" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                <button class="btn-act del" onclick="deleteSaleItem(${index})" title="Delete"><i class="fa-solid fa-trash"></i></button>
               </div>
             </td>
           </tr>
@@ -990,8 +1501,8 @@
       if (editIdx > -1) {
         salesData[editIdx] = dataObj;
         document.getElementById('editIdx').value = "-1";
-        document.getElementById('submitBtn').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> حفظ وترتيب العملية';
-        document.getElementById('formTitle').innerHTML = '<i class="fa-solid fa-user-plus"></i> تسجيل عملية فريمات جديدة';
+        document.getElementById('submitBtn').innerHTML = `<i class="fa-solid fa-floppy-disk"></i> <span>${t('btnSaveSale')}</span>`;
+        document.getElementById('formTitle').innerHTML = `<i class="fa-solid fa-user-plus"></i> <span>${t('formTitleAdd')}</span>`;
       } else {
         salesData.unshift(dataObj);
       }
@@ -1015,8 +1526,8 @@
       manualTotalOverride = true;
 
       document.getElementById('editIdx').value = idx;
-      document.getElementById('submitBtn').innerHTML = '<i class="fa-solid fa-check-double"></i> تحديث بيانات العملية';
-      document.getElementById('formTitle').innerHTML = '<i class="fa-solid fa-user-pen"></i> تعديل عملية العميل';
+      document.getElementById('submitBtn').innerHTML = `<i class="fa-solid fa-check-double"></i> <span>${t('btnUpdateSale')}</span>`;
+      document.getElementById('formTitle').innerHTML = `<i class="fa-solid fa-user-pen"></i> <span>${t('formTitleEdit')}</span>`;
       switchTab('tab-sales', document.querySelectorAll('.tab-btn')[0]);
     }
 
@@ -1032,7 +1543,7 @@
       const totalAmt = Number(item.totalCost) || 0;
       const cleanPhone = (item.phone || '').replace(/[^0-9]/g, '');
 
-      const msg = `السلام عليكم ورحمة الله وبركاته 👋%0Aمعك مهندس عمر من شركة تكنيكال 24 - قسم الفريمات (SP9).%0A%0Aإليك تفاصيل فاتورة تعميد الفريمات الخاصة بك:%0A- كود العميل: ${item.code}%0A- اسم العميل: ${item.name}%0A- عدد فريم شبك: ${formatNum(item.netQty)} (سعر: ${formatNum(item.netPrice)})%0A- عدد فريم بلاك أوت: ${formatNum(item.boQty)} (سعر: ${formatNum(item.boPrice)})%0A- إجمالي المبلغ (Total): ${formatMoney2(totalAmt)} ريال سعودي%0A%0Aنشكرك على تعاملك معنا!`;
+      const msg = `السلام عليكم ورحمة الله وبركاته 👋%0Aمعك مهندس عمر من شركة تكنيكال 24 - قسم الفريمات (SP9).%0A%0Aإليك تفاصيل فاتورة تعميد الفريمات الخاصة بك:%0A- INQ: ${item.code}%0A- اسم العميل: ${item.name}%0A- عدد فريم شبك: ${formatNum(item.netQty)} (سعر: ${formatNum(item.netPrice)})%0A- عدد فريم بلاك أوت: ${formatNum(item.boQty)} (سعر: ${formatNum(item.boPrice)})%0A- إجمالي المبلغ (Total): ${formatMoney2(totalAmt)} ريال سعودي%0A%0Aنشكرك على تعاملك معنا!`;
 
       window.open(`https://wa.me/${cleanPhone}?text=${msg}`, '_blank');
     }
@@ -1055,9 +1566,9 @@
             <td>${item.date}</td>
             <td>${formatNum(item.netQty)} (${formatNum(item.netPrice)})</td>
             <td>${formatNum(item.boQty)} (${formatNum(item.boPrice)})</td>
-            <td>${formatMoney2(totalAmt)} ر.س</td>
+            <td>${formatMoney2(totalAmt)} ${t('currency')}</td>
             <td>
-              <button class="btn-act wa" onclick="sendWhatsappMsg(${realIdx})"><i class="fa-brands fa-whatsapp"></i> واتساب</button>
+              <button class="btn-act wa" onclick="sendWhatsappMsg(${realIdx})"><i class="fa-brands fa-whatsapp"></i> ${t('thWhatsapp')}</button>
             </td>
           </tr>
         `;
@@ -1082,7 +1593,7 @@
       if (currentReportScope === 'all') {
         return {
           rows: [...salesData],
-          title: 'جميع البيانات المسجلة',
+          title: t('scopeAll'),
           fileTag: 'All_Data'
         };
       }
@@ -1090,7 +1601,7 @@
         const yr = ym && ym.length >= 4 ? ym.slice(0, 4) : new Date().toISOString().slice(0, 4);
         return {
           rows: salesData.filter(i => i.date && i.date.startsWith(yr + '-')),
-          title: `سنة ${yr} الكاملة`,
+          title: `${t('scopeYear')} (${yr})`,
           fileTag: `Year_${yr}`
         };
       }
@@ -1098,14 +1609,14 @@
         const keys = getLastNMonthsKeys(ym, 3);
         return {
           rows: salesData.filter(i => i.date && keys.includes(i.date.slice(0, 7))),
-          title: `3 شهور (${keys[keys.length - 1]} إلى ${keys[0]})`,
+          title: `${t('scope3Months')} (${keys[keys.length - 1]} - ${keys[0]})`,
           fileTag: `3Months_${keys[0]}`
         };
       }
       const targetYm = ym || new Date().toISOString().slice(0, 7);
       return {
         rows: salesData.filter(i => i.date && i.date.startsWith(targetYm)),
-        title: `شهر ${targetYm}`,
+        title: `${t('scopeMonth')} (${targetYm})`,
         fileTag: `Month_${targetYm}`
       };
     }
@@ -1147,7 +1658,7 @@
       tbody.innerHTML = '';
 
       if (document.getElementById('reportScopeBanner')) {
-        document.getElementById('reportScopeBanner').innerText = `نطاق التقرير الحالي: ${title}`;
+        document.getElementById('reportScopeBanner').innerText = title;
       }
 
       let totalSum = 0, framesSum = 0;
@@ -1211,20 +1722,20 @@
         sumNetQty += nQty;
         sumBoQty += bQty;
 
-        const bg = idx % 2 === 0 ? '#ffffff' : '#faf5ee';
+        const bg = idx % 2 === 0 ? '#ffffff' : '#f2f8fd';
         trRows += `
           <tr style="background:${bg};height:34px;mso-height-source:userset;">
-            <td style="border:1px solid #b89b7e;padding:12px 16px;text-align:center;font-size:10.5pt;white-space:nowrap;">${idx + 1}</td>
-            <td style="border:1px solid #b89b7e;padding:12px 16px;text-align:center;font-weight:bold;color:#5d3e22;font-size:10.5pt;mso-number-format:'\\@';white-space:nowrap;">${escapeXmlCell(item.code)}</td>
-            <td style="border:1px solid #b89b7e;padding:12px 16px;text-align:center;font-size:10.5pt;mso-number-format:'\\@';white-space:nowrap;">${escapeXmlCell(item.date)}</td>
-            <td style="border:1px solid #b89b7e;padding:12px 18px;text-align:right;font-weight:bold;color:#2d1e18;font-size:10.5pt;white-space:nowrap;">${escapeXmlCell(item.name)}</td>
-            <td style="border:1px solid #b89b7e;padding:12px 16px;text-align:center;font-size:10.5pt;mso-number-format:'\\@';white-space:nowrap;">${escapeXmlCell(item.phone)}</td>
-            <td style="border:1px solid #b89b7e;padding:12px 16px;text-align:center;font-size:10.5pt;mso-number-format:'#,##0.##';white-space:nowrap;">${nQty}</td>
-            <td style="border:1px solid #b89b7e;padding:12px 16px;text-align:center;font-size:10.5pt;mso-number-format:'#,##0.00';white-space:nowrap;">${nPrice.toFixed(2)}</td>
-            <td style="border:1px solid #b89b7e;padding:12px 16px;text-align:center;font-size:10.5pt;mso-number-format:'#,##0.##';white-space:nowrap;">${bQty}</td>
-            <td style="border:1px solid #b89b7e;padding:12px 16px;text-align:center;font-size:10.5pt;mso-number-format:'#,##0.00';white-space:nowrap;">${bPrice.toFixed(2)}</td>
-            <td style="border:1px solid #b89b7e;padding:12px 16px;text-align:center;font-size:10.5pt;white-space:nowrap;">${escapeXmlCell(item.payMethod || '-')}</td>
-            <td style="border:1px solid #b89b7e;padding:12px 18px;text-align:center;font-weight:bold;color:#065f46;font-size:10.5pt;mso-number-format:'#,##0.00';white-space:nowrap;">${amt.toFixed(2)}</td>
+            <td style="border:1px solid #7dd3fc;padding:12px 16px;text-align:center;font-size:10.5pt;white-space:nowrap;">${idx + 1}</td>
+            <td style="border:1px solid #7dd3fc;padding:12px 16px;text-align:center;font-weight:bold;color:#075985;font-size:10.5pt;mso-number-format:'\\@';white-space:nowrap;">${escapeXmlCell(item.code)}</td>
+            <td style="border:1px solid #7dd3fc;padding:12px 16px;text-align:center;font-size:10.5pt;mso-number-format:'\\@';white-space:nowrap;">${escapeXmlCell(item.date)}</td>
+            <td style="border:1px solid #7dd3fc;padding:12px 18px;text-align:right;font-weight:bold;color:#0f2942;font-size:10.5pt;white-space:nowrap;">${escapeXmlCell(item.name)}</td>
+            <td style="border:1px solid #7dd3fc;padding:12px 16px;text-align:center;font-size:10.5pt;mso-number-format:'\\@';white-space:nowrap;">${escapeXmlCell(item.phone)}</td>
+            <td style="border:1px solid #7dd3fc;padding:12px 16px;text-align:center;font-size:10.5pt;mso-number-format:'#,##0.##';white-space:nowrap;">${nQty}</td>
+            <td style="border:1px solid #7dd3fc;padding:12px 16px;text-align:center;font-size:10.5pt;mso-number-format:'#,##0.00';white-space:nowrap;">${nPrice.toFixed(2)}</td>
+            <td style="border:1px solid #7dd3fc;padding:12px 16px;text-align:center;font-size:10.5pt;mso-number-format:'#,##0.##';white-space:nowrap;">${bQty}</td>
+            <td style="border:1px solid #7dd3fc;padding:12px 16px;text-align:center;font-size:10.5pt;mso-number-format:'#,##0.00';white-space:nowrap;">${bPrice.toFixed(2)}</td>
+            <td style="border:1px solid #7dd3fc;padding:12px 16px;text-align:center;font-size:10.5pt;white-space:nowrap;">${escapeXmlCell(item.payMethod || '-')}</td>
+            <td style="border:1px solid #7dd3fc;padding:12px 18px;text-align:center;font-weight:bold;color:#0369a1;font-size:10.5pt;mso-number-format:'#,##0.00';white-space:nowrap;">${amt.toFixed(2)}</td>
           </tr>
         `;
       });
@@ -1261,36 +1772,36 @@
             <col width="185">
           </colgroup>
           <tr style="height:44px;mso-height-source:userset;">
-            <td colspan="11" style="background:#5d3e22;color:#ffffff;font-size:15pt;font-weight:bold;text-align:center;padding:14px 18px;border:1px solid #5d3e22;">
+            <td colspan="11" style="background:#075985;color:#ffffff;font-size:15pt;font-weight:bold;text-align:center;padding:14px 18px;border:1px solid #075985;">
               TECHNICAL_24 — قسم الفريمات والتركيبات (SP9) | ${escapeXmlCell(title)}
             </td>
           </tr>
           <tr style="height:34px;mso-height-source:userset;">
-            <td colspan="11" style="background:#f5eee6;color:#5d3e22;font-size:11pt;font-weight:bold;text-align:center;padding:10px 18px;border:1px solid #b89b7e;">
+            <td colspan="11" style="background:#e0f2fe;color:#075985;font-size:11pt;font-weight:bold;text-align:center;padding:10px 18px;border:1px solid #7dd3fc;">
               إجمالي المبيعات: ${sumTotal.toFixed(2)} ر.س   |   إجمالي فريم شبك: ${sumNetQty}   |   إجمالي فريم بلاك أوت: ${sumBoQty}   |   عدد العمليات: ${sorted.length}
             </td>
           </tr>
-          <tr style="background:#7d5430;color:#ffffff;font-weight:bold;font-size:11pt;height:38px;mso-height-source:userset;">
-            <th style="border:1px solid #5d3e22;padding:12px 16px;text-align:center;white-space:nowrap;">م</th>
-            <th style="border:1px solid #5d3e22;padding:12px 16px;text-align:center;white-space:nowrap;">كود العميل</th>
-            <th style="border:1px solid #5d3e22;padding:12px 16px;text-align:center;white-space:nowrap;">التاريخ</th>
-            <th style="border:1px solid #5d3e22;padding:12px 18px;text-align:right;white-space:nowrap;">اسم العميل</th>
-            <th style="border:1px solid #5d3e22;padding:12px 16px;text-align:center;white-space:nowrap;">رقم الجوال</th>
-            <th style="border:1px solid #5d3e22;padding:12px 16px;text-align:center;white-space:nowrap;">عدد شبك</th>
-            <th style="border:1px solid #5d3e22;padding:12px 16px;text-align:center;white-space:nowrap;">سعر شبك</th>
-            <th style="border:1px solid #5d3e22;padding:12px 16px;text-align:center;white-space:nowrap;">عدد بلاك أوت</th>
-            <th style="border:1px solid #5d3e22;padding:12px 16px;text-align:center;white-space:nowrap;">سعر بلاك أوت</th>
-            <th style="border:1px solid #5d3e22;padding:12px 16px;text-align:center;white-space:nowrap;">طريقة الدفع</th>
-            <th style="border:1px solid #5d3e22;padding:12px 18px;text-align:center;white-space:nowrap;">الإجمالي (ر.س)</th>
+          <tr style="background:#0369a1;color:#ffffff;font-weight:bold;font-size:11pt;height:38px;mso-height-source:userset;">
+            <th style="border:1px solid #075985;padding:12px 16px;text-align:center;white-space:nowrap;">م</th>
+            <th style="border:1px solid #075985;padding:12px 16px;text-align:center;white-space:nowrap;">INQ</th>
+            <th style="border:1px solid #075985;padding:12px 16px;text-align:center;white-space:nowrap;">التاريخ</th>
+            <th style="border:1px solid #075985;padding:12px 18px;text-align:right;white-space:nowrap;">اسم العميل</th>
+            <th style="border:1px solid #075985;padding:12px 16px;text-align:center;white-space:nowrap;">رقم الجوال</th>
+            <th style="border:1px solid #075985;padding:12px 16px;text-align:center;white-space:nowrap;">عدد شبك</th>
+            <th style="border:1px solid #075985;padding:12px 16px;text-align:center;white-space:nowrap;">سعر شبك</th>
+            <th style="border:1px solid #075985;padding:12px 16px;text-align:center;white-space:nowrap;">عدد بلاك أوت</th>
+            <th style="border:1px solid #075985;padding:12px 16px;text-align:center;white-space:nowrap;">سعر بلاك أوت</th>
+            <th style="border:1px solid #075985;padding:12px 16px;text-align:center;white-space:nowrap;">طريقة الدفع</th>
+            <th style="border:1px solid #075985;padding:12px 18px;text-align:center;white-space:nowrap;">الإجمالي (ر.س)</th>
           </tr>
           ${trRows}
-          <tr style="background:#e6f4ea;font-weight:bold;font-size:11.5pt;color:#14532d;height:38px;mso-height-source:userset;">
-            <td colspan="5" style="border:1px solid #7d5430;padding:12px 18px;text-align:right;">الإجمالي العام</td>
-            <td style="border:1px solid #7d5430;padding:12px 16px;text-align:center;mso-number-format:'#,##0.##';" x:fmla="${formulaNet}">${sumNetQty}</td>
-            <td style="border:1px solid #7d5430;padding:12px 16px;text-align:center;">-</td>
-            <td style="border:1px solid #7d5430;padding:12px 16px;text-align:center;mso-number-format:'#,##0.##';" x:fmla="${formulaBo}">${sumBoQty}</td>
-            <td colspan="2" style="border:1px solid #7d5430;padding:12px 16px;text-align:center;">إشراف مهندس عمر</td>
-            <td style="border:1px solid #7d5430;padding:12px 18px;text-align:center;font-size:12pt;mso-number-format:'#,##0.00';" x:fmla="${formulaTot}">${sumTotal.toFixed(2)}</td>
+          <tr style="background:#bae6fd;font-weight:bold;font-size:11.5pt;color:#0c4a6e;height:38px;mso-height-source:userset;">
+            <td colspan="5" style="border:1px solid #0369a1;padding:12px 18px;text-align:right;">الإجمالي العام</td>
+            <td style="border:1px solid #0369a1;padding:12px 16px;text-align:center;mso-number-format:'#,##0.##';" x:fmla="${formulaNet}">${sumNetQty}</td>
+            <td style="border:1px solid #0369a1;padding:12px 16px;text-align:center;">-</td>
+            <td style="border:1px solid #0369a1;padding:12px 16px;text-align:center;mso-number-format:'#,##0.##';" x:fmla="${formulaBo}">${sumBoQty}</td>
+            <td colspan="2" style="border:1px solid #0369a1;padding:12px 16px;text-align:center;">إشراف مهندس عمر</td>
+            <td style="border:1px solid #0369a1;padding:12px 18px;text-align:center;font-size:12pt;mso-number-format:'#,##0.00';" x:fmla="${formulaTot}">${sumTotal.toFixed(2)}</td>
           </tr>
         </table>
       </body></html>`;
@@ -1351,21 +1862,21 @@
         <style>
           @page { size: A4 portrait; margin: 12mm; }
           * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
-          body { background: #ffffff; color: #2d1e18; font-size: 10pt; line-height: 1.45; }
-          .sheet { width: 100%; border: 2px solid #7d5430; border-radius: 12px; padding: 14px 16px; }
-          .top-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e6d5c1; padding-bottom: 10px; margin-bottom: 12px; gap: 12px; }
+          body { background: #ffffff; color: #0f2942; font-size: 10pt; line-height: 1.45; }
+          .sheet { width: 100%; border: 2px solid #0369a1; border-radius: 12px; padding: 14px 16px; }
+          .top-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #bae6fd; padding-bottom: 10px; margin-bottom: 12px; gap: 12px; }
           .logo-wrap { display: flex; align-items: center; gap: 10px; }
-          .logo-box { background: #fff; border: 1.5px solid #7d5430; border-radius: 8px; padding: 4px 8px; }
-          .brand-text h2 { color: #5d3e22; font-size: 13pt; font-weight: 900; }
-          .brand-text p { color: #7d5430; font-size: 9pt; font-weight: 700; }
-          .meta-box { text-align: left; font-size: 9pt; color: #5d3e22; font-weight: 700; }
-          .summary-strip { display: flex; justify-content: space-between; gap: 8px; background: #faf5ee; border: 1px solid #dec9b0; border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; font-weight: 800; font-size: 9.5pt; color: #5d3e22; }
+          .logo-box { background: #fff; border: 1.5px solid #0369a1; border-radius: 8px; padding: 4px 8px; }
+          .brand-text h2 { color: #075985; font-size: 13pt; font-weight: 900; }
+          .brand-text p { color: #0369a1; font-size: 9pt; font-weight: 700; }
+          .meta-box { text-align: left; font-size: 9pt; color: #075985; font-weight: 700; }
+          .summary-strip { display: flex; justify-content: space-between; gap: 8px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; font-weight: 800; font-size: 9.5pt; color: #075985; }
           table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
-          th, td { border: 1px solid #c9b296; padding: 6px 7px; text-align: right; font-size: 8.8pt; vertical-align: middle; }
-          th { background: #f3e8da; color: #5d3e22; font-weight: 800; }
-          tr:nth-child(even) td { background: #fcfaf7; }
+          th, td { border: 1px solid #7dd3fc; padding: 6px 7px; text-align: right; font-size: 8.8pt; vertical-align: middle; }
+          th { background: #e0f2fe; color: #075985; font-weight: 800; }
+          tr:nth-child(even) td { background: #f8fcff; }
           .num-col { text-align: left; white-space: nowrap; }
-          .footer-bar { display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #7d5430; padding-top: 10px; margin-top: 8px; font-weight: 800; font-size: 9.5pt; color: #5d3e22; }
+          .footer-bar { display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #0369a1; padding-top: 10px; margin-top: 8px; font-weight: 800; font-size: 9.5pt; color: #075985; }
         </style>
       </head>
       <body>
@@ -1406,7 +1917,7 @@
             <thead>
               <tr>
                 <th>م</th>
-                <th>الكود</th>
+                <th>INQ</th>
                 <th>التاريخ</th>
                 <th>العميل</th>
                 <th>الجوال</th>
@@ -1436,45 +1947,170 @@
       }
     }
 
-    function renderAnalyticsChart() {
-      const ctx = document.getElementById('salesChart').getContext('2d');
-      const monthlyData = {};
+    const modernBarColors = [
+      '#f97316', '#0d9488', '#2563eb', '#8b5cf6', '#ec4899', '#84cc16',
+      '#f43f5e', '#06b6d4', '#10b981', '#eab308', '#3730a3', '#a855f7'
+    ];
+    const monthShortNames = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
+    function formatMonthLabel(ym) {
+      if (!ym || ym.length < 7) return ym;
+      const [y, m] = ym.split('-');
+      const idx = parseInt(m, 10) - 1;
+      const mName = monthShortNames[idx] || m;
+      return `${mName} ${y}`;
+    }
+
+    function setAnalyticsMode(mode) {
+      currentAnalyticsMode = mode;
+      document.getElementById('anaBtn12').classList.toggle('active', mode === 'last12');
+      document.getElementById('anaBtnAll').classList.toggle('active', mode === 'all');
+      renderAnalyticsChart();
+    }
+
+    function getMonthlyAggregatedSeries() {
+      const monthlyMap = {};
       salesData.forEach(item => {
-        if (item.date) {
+        if (item.date && item.date.length >= 7) {
           const m = item.date.slice(0, 7);
-          monthlyData[m] = (monthlyData[m] || 0) + Number(item.totalCost || 0);
+          if (!monthlyMap[m]) {
+            monthlyMap[m] = { total: 0, count: 0, frames: 0 };
+          }
+          monthlyMap[m].total += Number(item.totalCost || 0);
+          monthlyMap[m].count += 1;
+          monthlyMap[m].frames += (Number(item.netQty || 0) + Number(item.boQty || 0));
         }
       });
 
-      const labels = Object.keys(monthlyData).sort();
-      const values = labels.map(l => monthlyData[l]);
+      let keys = Object.keys(monthlyMap).sort();
+      if (currentAnalyticsMode === 'last12' && keys.length > 12) {
+        keys = keys.slice(-12);
+      }
+      return { keys, monthlyMap };
+    }
+
+    function renderAnalyticsChart() {
+      const ctx = document.getElementById('salesChart').getContext('2d');
+      const { keys, monthlyMap } = getMonthlyAggregatedSeries();
+
+      const labels = keys.map(k => formatMonthLabel(k));
+      const values = keys.map(k => Number(monthlyMap[k].total.toFixed(2)));
+      const bgColors = keys.map((_, i) => modernBarColors[i % modernBarColors.length]);
+
+      const rangeEl = document.getElementById('analyticsRangeText');
+      if (rangeEl) {
+        rangeEl.textContent = keys.length > 0
+          ? `${formatMonthLabel(keys[0])}  —  ${formatMonthLabel(keys[keys.length - 1])}`
+          : '';
+      }
 
       if (chartInstance) chartInstance.destroy();
+
+      const maxVal = values.length ? Math.max(...values) : 100;
 
       chartInstance = new Chart(ctx, {
         type: 'bar',
         data: {
           labels: labels,
           datasets: [{
-            label: 'إجمالي المبيعات (ر.س)',
+            label: t('chartDatasetLabel'),
             data: values,
-            backgroundColor: 'rgba(125, 84, 48, 0.75)',
-            borderColor: '#7d5430',
-            borderWidth: 2,
-            borderRadius: 10
+            backgroundColor: bgColors,
+            borderRadius: { topLeft: 26, topRight: 26, bottomLeft: 22, bottomRight: 22 },
+            borderSkipped: false,
+            barPercentage: 0.68,
+            categoryPercentage: 0.82
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: '#2d1e18', font: { weight: 'bold' } } } },
+          layout: {
+            padding: { top: 42, right: 16, left: 16, bottom: 8 }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0f2942',
+              titleColor: '#ffffff',
+              bodyColor: '#e0f2fe',
+              padding: 12,
+              cornerRadius: 12,
+              callbacks: {
+                label: function(context) {
+                  const ymKey = keys[context.dataIndex];
+                  const stats = monthlyMap[ymKey];
+                  return [
+                    `${t('chartDatasetLabel')}: ${formatMoney2(stats.total)} ${t('currency')}`,
+                    `${t('chartOpsLabel')}: ${stats.count} | ${t('chartFramesLabel')}: ${formatNum(stats.frames)}`
+                  ];
+                }
+              }
+            },
+            datalabels: {
+              anchor: 'end',
+              align: 'top',
+              offset: 6,
+              backgroundColor: '#f8fafc',
+              borderColor: '#cbd5e1',
+              borderWidth: 1,
+              borderRadius: 8,
+              padding: { top: 4, bottom: 4, left: 8, right: 8 },
+              color: '#0f2942',
+              font: { weight: '800', size: 11.5 },
+              formatter: function(value) {
+                return formatCompactChartVal(value);
+              }
+            }
+          },
           scales: {
-            x: { ticks: { color: '#6b4c3b' }, grid: { color: 'rgba(125,84,48,0.06)' } },
-            y: { ticks: { color: '#6b4c3b' }, grid: { color: 'rgba(125,84,48,0.06)' } }
+            x: {
+              grid: { display: false },
+              border: { display: false },
+              ticks: {
+                color: '#0f2942',
+                font: { weight: '800', size: 12 }
+              }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: maxVal * 1.18,
+              border: { display: false },
+              grid: {
+                color: 'rgba(3, 105, 161, 0.08)',
+                drawTicks: false
+              },
+              ticks: {
+                color: '#3b6384',
+                padding: 10,
+                font: { weight: '700', size: 11.5 },
+                callback: function(value) {
+                  return formatCompactChartVal(value);
+                }
+              }
+            }
           }
         }
       });
+    }
+
+    function exportAnalyticsCSV() {
+      const { keys, monthlyMap } = getMonthlyAggregatedSeries();
+      if (!keys.length) return;
+      let csv = '\uFEFFMonth,Total Sales,Orders,Total Frames\n';
+      keys.forEach(k => {
+        const s = monthlyMap[k];
+        csv += `${k},${s.total.toFixed(2)},${s.count},${s.frames}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'TC24_SP9_Monthly_Analytics.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
     }
 
     document.getElementById('empForm').onsubmit = (e) => {
@@ -1496,7 +2132,7 @@
           <tr>
             <td><strong>${emp.name}</strong></td>
             <td>${emp.role}</td>
-            <td><button class="btn-act del" onclick="deleteEmp(${index})"><i class="fa-solid fa-trash"></i> حذف</button></td>
+            <td><button class="btn-act del" onclick="deleteEmp(${index})"><i class="fa-solid fa-trash"></i> ${t('btnDelete')}</button></td>
           </tr>
         `;
       });
@@ -1514,13 +2150,13 @@
 
       const html = `
         <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>فاتورة ${item.code}</title>
-        <style>body{font-family:Tahoma, sans-serif;padding:30px;background:#fff;direction:rtl;} .box{max-width:650px;margin:0 auto;border:2px solid #7d5430;padding:25px;border-radius:12px;}
-        .h{text-align:center;border-bottom:2px solid #f0e6d6;padding-bottom:10px;margin-bottom:20px;color:#7d5430;}
-        .r{display:flex;justify-content:space-between;margin-bottom:10px;border-bottom:1px dashed #ddd;padding-bottom:6px;}
-        .tot{background:#f0e6d6;padding:12px;text-align:center;font-size:1.2rem;font-weight:bold;color:#7d5430;margin-top:20px;border-radius:8px;}
-        .sign{margin-top:40px;border-top:2px solid #7d5430;padding-top:15px;display:flex;justify-content:space-between;font-weight:bold;color:#7d5430;}</style></head>
+        <style>body{font-family:Tahoma, sans-serif;padding:30px;background:#fff;direction:rtl;color:#0f2942;} .box{max-width:650px;margin:0 auto;border:2px solid #0369a1;padding:25px;border-radius:12px;}
+        .h{text-align:center;border-bottom:2px solid #bae6fd;padding-bottom:10px;margin-bottom:20px;color:#0369a1;}
+        .r{display:flex;justify-content:space-between;margin-bottom:10px;border-bottom:1px dashed #7dd3fc;padding-bottom:6px;}
+        .tot{background:#e0f2fe;padding:12px;text-align:center;font-size:1.2rem;font-weight:bold;color:#075985;margin-top:20px;border-radius:8px;}
+        .sign{margin-top:40px;border-top:2px solid #0369a1;padding-top:15px;display:flex;justify-content:space-between;font-weight:bold;color:#0369a1;}</style></head>
         <body><div class="box"><div class="h"><h2>TECHNICAL_24_قسم SP9</h2><p>قسم الفريمات (SP9) - إيصال تعميد مبيعات</p></div>
-        <div class="r"><span>كود العميل:</span><strong>${item.code}</strong></div>
+        <div class="r"><span>INQ:</span><strong>${item.code}</strong></div>
         <div class="r"><span>تاريخ العملية:</span><strong>${item.date}</strong></div>
         <div class="r"><span>اسم العميل:</span><strong>${item.name}</strong></div>
         <div class="r"><span>رقم الجوال:</span><strong>${item.phone}</strong></div>
@@ -1534,7 +2170,7 @@
       if(w) { w.document.write(html); w.document.close(); w.focus(); setTimeout(()=>{w.print(); w.close();}, 300); }
     }
 
-    renderSalesTable();
+    changeAppLanguage(currentLang);
   </script>
 </body>
 </html>
